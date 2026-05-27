@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Validador de Secuencias</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Validador de Secuencias</h2>
+    <input type="text" id="secuencia" placeholder="Ingrese secuencia { }">
+    <button onclick="validar()">Validar</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    function validar() {
+      const secuencia = document.getElementById("secuencia").value;
+      let stack = [];
+      let valido = true;
+
+      for (let i = 0; i < secuencia.length; i++) {
+        let c = secuencia.charAt(i);
+        if (c === "{") {
+          stack.push(c);
+        } else if (c === "}") {
+          if (stack.length === 0) {
+            valido = false;
+            break;
+          }
+          stack.pop();
+        }
+      }
+
+      if (valido && stack.length === 0) {
+        document.getElementById("resultado").innerText = "✅ Secuencia correcta";
+      } else {
+        document.getElementById("resultado").innerText = "❌ Secuencia incorrecta";
+      }
+    }
+  </script>
+</body>
+</html>
